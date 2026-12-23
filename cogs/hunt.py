@@ -480,9 +480,9 @@ class HuntCog(commands.Cog):
                 await ctx.send(embed=nexus)
             except HTTPException:
                 new_embed = discord.Embed(
-                    title='Nexus Link',
+                    title='Shardboard Link' if self.is_bighunt(hunt_info) else 'Nexus Link',
                     colour=discord.Colour(0xfffff0),
-                    url=nexus_url
+                    url=os.getenv('SHARDBOARD_URL') if self.is_bighunt(hunt_info) else nexus_url
                 )
                 new_embed.add_field(name="Note",
                                     value="Puzzle list exceeds the Discord character limit. Try using `-unsolved` or `-round=[round]` instead.")
@@ -531,9 +531,9 @@ class HuntCog(commands.Cog):
                     break
 
         embed = discord.Embed(
-            title='Nexus Link',
+            title='Shardboard Link' if self.is_bighunt(hunt_info) else 'Nexus Link',
             colour=discord.Colour(0xfffff0),
-            url=nexus_url
+            url=os.getenv('SHARDBOARD_URL') if self.is_bighunt(hunt_info) else nexus_url
         )
 
         current_round_token = ''
@@ -603,9 +603,9 @@ class HuntCog(commands.Cog):
         data_all = self.nexus_get_wkbook(nexus_url).get_worksheet(2).get_all_values()
 
         embed = discord.Embed(
-            title='Nexus Link',
+            title='Shardboard Link' if self.is_bighunt(hunt_info) else 'Nexus Link',
             colour=discord.Colour(0xfffff0),
-            url=nexus_url
+            url=os.getenv('SHARDBOARD_URL') if self.is_bighunt(hunt_info) else nexus_url
         )
 
         roundnames = [item[0] for item in data_all[3:]]
