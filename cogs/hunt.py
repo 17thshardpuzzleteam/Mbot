@@ -1272,6 +1272,7 @@ class HuntCog(commands.Cog):
         perms = ctx.channel.category.permissions_for(ctx.me)
         checks['Manage Messages'] = ':+1:' if perms.manage_messages else ':x:'
         checks['Manage Channels'] = ':+1:' if perms.manage_channels else ':x:'
+        checks['Pin Messages'] = ':+1:' if perms.pin_messages else ':x:'
         checks['Add Reactions'] = ':+1:' if perms.add_reactions else ':x:'
 
         checks['Google Folder'] = '[Link]('+hunt_info['folder']+')' if 'http' in hunt_info['folder'] else hunt_info['folder']

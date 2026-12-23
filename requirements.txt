@@ -1,4 +1,4 @@
-discord.py==2.1.0
+discord.py==2.7.1
 python-dotenv==1.0.1
 asyncio==3.4.3
 regex==2023.12.25
