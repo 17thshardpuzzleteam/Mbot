@@ -6,6 +6,7 @@ __pycache__/*
 client_secrets.json
 **/venv
 *.pem
+*.key
 
 # IDE-Specific
 **/.idea
