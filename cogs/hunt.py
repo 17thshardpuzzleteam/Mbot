@@ -1076,12 +1076,23 @@ class HuntCog(commands.Cog):
         puzzlename = data_all[row_select-1][lib['Puzzle Name'][0]]
 
         col_select = lib['Notes'][0]+1
-        data_notes = [item[lib['Notes'][0]] for item in data_all[2:]]
-        if data_notes[row_select-3]:
-            nexussheet.update_cell(row_select, col_select, data_notes[row_select-3]+'; '+query)
-        else:
-            nexussheet.update_cell(row_select, col_select, query)
-        DBase(ctx).puzzle_update_row([('notes', query)], ctx.guild.id, hunt_info['category_id'], channel_id=ctx.message.channel.id)
+        sheet_notes = data_all[row_select - 1][col_select - 1]
+        puzzle = self.get_puzzle_db_info(ctx, hunt_info['category_id'])
+        db_notes = puzzle['notes'] if puzzle else None
+
+        # Older !note calls stored only the last note in the database.
+        if not db_notes or sheet_notes.endswith('; ' + db_notes):
+            db_notes = sheet_notes
+        if not sheet_notes or db_notes.startswith(sheet_notes + '; '):
+            sheet_notes = db_notes
+
+        # Preserve each history if the two have diverged independently.
+        def append_note(notes):
+            return notes + '; ' + query if notes else query
+
+        nexussheet.update_cell(row_select, col_select, append_note(sheet_notes))
+        DBase(ctx).puzzle_update_row([('notes', append_note(db_notes))], ctx.guild.id,
+                                     hunt_info['category_id'], channel_id=ctx.message.channel.id)
 
         await ctx.send('Updated column Notes for puzzle: {}'.format(puzzlename))
 
